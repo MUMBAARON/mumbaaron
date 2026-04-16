@@ -1,0 +1,24 @@
+Part 2: Documentation (Pseudocode & Workflow)
+1. Algorithm Pseudocode (Infix to Postfix)
+
+    Initialize an empty stack for operators and an empty list for the output.
+    Iterate through each character in the Infix string:
+        If Operand: Append it to the output string.
+        If Left Parenthesis '(': Push it onto the stack.
+        If Right Parenthesis ')': Pop from the stack to the output until a matching '(' is found.
+        If Operator: While the operator at the top of the stack has higher or equal precedence, pop it to the output. Then, push the current operator onto the stack.
+    Empty the Stack: Pop any remaining operators to the output.
+
+2. Algorithm Pseudocode (Infix to Prefix)
+
+    Reverse the input infix expression string.
+    Modify Brackets: Replace all '(' with ')' and all ')' with '('.
+    Convert to Postfix: Apply the standard Postfix algorithm to this reversed string.
+    Final Reverse: Reverse the resulting postfix string to obtain the final Prefix notation.
+
+3. Program Workflow
+
+    Input Handling: The program accepts a string where variables or numbers are treated as operands and symbols as operators.
+    Precedence Logic: A helper function ensures that the order of operations (Exponents > Multiplication/Division > Addition/Subtraction) is strictly followed.
+    Stack Management: The Stack acts as a temporary holding area for operators, ensuring they are only moved to the output once their priority is established relative to the rest of the expression.
+
